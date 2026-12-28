@@ -97,15 +97,22 @@ body {
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#120f24">
 <style>
-#turn-phone { display: none; position: fixed; inset: 0; z-index: 10; background: #120f24; color: #fff;
-	font: 600 20px/1.4 'Noto Sans', Arial, sans-serif; align-items: center; justify-content: center;
-	flex-direction: column; text-align: center; padding: 2rem; gap: 1rem; }
-#turn-phone b { font-size: 48px; color: #22d3ee; }
-@media (orientation: portrait) and (pointer: coarse) { #turn-phone { display: flex; } }
-html, body { overscroll-behavior: none; }
-</style></head>
+html, body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#canvas { touch-action: none; }
+</style>
+<script>
+(function () {
+	/* iPhones report the old size for a moment after turning: ask again a few times */
+	function settle() {
+		[60, 250, 600, 1200].forEach(function (ms) {
+			setTimeout(function () { window.scrollTo(0, 0); window.dispatchEvent(new Event('resize')); }, ms);
+		});
+	}
+	window.addEventListener('orientationchange', settle);
+	document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+}());
+</script></head>
 	<body>
-		<div id="turn-phone"><b>&#x21bb;</b>Turn your phone sideways to play PLAYORA</div>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
 		</canvas>
@@ -122,13 +129,13 @@ html, body { overscroll-behavior: none; }
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":54637156,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":54673968,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 (function () {
 	const gl = document.createElement('canvas').getContext('webgl2');
 	if (gl && gl.getExtension('WEBGL_compressed_texture_etc') && !gl.getExtension('WEBGL_compressed_texture_s3tc')) {
 		GODOT_CONFIG['mainPack'] = 'phone.pck';
-		GODOT_CONFIG['fileSizes']['phone.pck'] = 54637156;
+		GODOT_CONFIG['fileSizes']['phone.pck'] = 54673968;
 	}
 	const lose = gl && gl.getExtension('WEBGL_lose_context');
 	if (lose) { lose.loseContext(); }
