@@ -122,8 +122,17 @@ html, body { overscroll-behavior: none; }
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":291676,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":54637156,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
+(function () {
+	const gl = document.createElement('canvas').getContext('webgl2');
+	if (gl && gl.getExtension('WEBGL_compressed_texture_etc') && !gl.getExtension('WEBGL_compressed_texture_s3tc')) {
+		GODOT_CONFIG['mainPack'] = 'phone.pck';
+		GODOT_CONFIG['fileSizes']['phone.pck'] = 54637156;
+	}
+	const lose = gl && gl.getExtension('WEBGL_lose_context');
+	if (lose) { lose.loseContext(); }
+}());
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
